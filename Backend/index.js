@@ -1,7 +1,8 @@
-//n8yrj8KyPquZ92ZE
 require("dotenv").config();
 require("./models/db.js");
 const express = require("express");
+const authRoutes = require("./routes/auth.js");
+const productRoutes = require("./routes/products.js");
 const app = express();
 const PORT = process.env.PORT || 8080;
 
@@ -12,6 +13,5 @@ app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
 });
 
-app.get("/", (req, res) => {
-  res.send("Hello World!");
-});
+app.use("/auth", authRoutes);
+app.use("/products", productRoutes);
