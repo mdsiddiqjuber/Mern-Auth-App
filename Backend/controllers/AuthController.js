@@ -29,7 +29,7 @@ const login = async (req, res) => {
     }
     const isEqual = await bcrypt.compare(password, user.password);
     if(!isEqual){
-      return res.status(401).json({ message: "Invalid credentials", success: false });
+      return res.status(401).json({ message: "Password is incorrect", success: false });
     }
     const jwtToken = jwt.sign(
       { email: user.email, _id: user._id},
